@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Alter Ego — Кастомная одежда</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #111;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: #e63946;
+    }
+    .nav-links a {
+      margin-left: 30px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover {
+      color: #e63946;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      text-align: center;
+      padding-top: 80px;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #e63946;
+      color: #fff;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #c1121f;
+      transform: translateY(-3px);
+    }
+
+    .about {
+      padding: 100px 0;
+      text-align: center;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #333;
+    }
+    .about p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .collection {
+      padding: 100px 0;
+      background-color: #f0f0f0;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    .product {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .product:hover {
+      transform: translateY(-10px);
+    }
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 20px;
+      text-align: center;
+    }
+    .product-info h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+    .price {
+      color: #e63946;
+      font-weight: 700;
+    }
+
+    /* Customize Section */
+    .customize {
+      padding: 100px 0;
+      text-align: center;
+    }
+    .customize-form {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+    button.btn {
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .contact {
+      padding: 100px 0;
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+    }
+    .contact h2 {
+      color: #fff;
+    }
+    .contact p {
+      max-width: 600px;
+      margin: 20px auto;
+      color: #ccc;
+    }
+    .social a {
+      font-size: 1.5rem;
+      margin: 0 15px;
+      color: #fff;
+      transition: color 0.3s;
+    }
+    .social a:hover {
+      color: #e63946;
+    }
+
+    footer {
+      background: #000;
+      color: #999;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .nav-links a {
+        margin-left: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">The <span>Alter Ego</span></a>
+        <div class="nav-links">
+          <a href="#about">О нас</a>
+          <a href="#collection">Коллекция</a>
+          <a href="#customize">Кастомизация</a>
+          <a href="#contact">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Создай свою реальность</h1>
+      <p>Индивидуальная одежда, отражающая твою сущность. Дизайн, ткань, детали — всё под твой вкус.</p>
+      <a href="#customize" class="btn">Начать кастомизацию</a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">О бренде</h2>
+      <p>
+        The Alter Ego — это не просто одежда. Это способ выразить свою вторую сущность, 
+        ту, что скрыта за масками повседневности. Мы создаём уникальные вещи в единственном экземпляре, 
+        используя качественные ткани и ручную работу. Каждый заказ — это соавторство с клиентом.
+      </p>
+    </div>
+  </section>
+
+  <section id="collection" class="collection">
+    <div class="container">
+      <h2 class="section-title">Наша коллекция</h2>
+      <div class="products">
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1528772412714-38b0988602f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Худи">
+          <div class="product-info">
+            <h3>Худи "Shadow"</h3>
+            <p>Чёрное худи с ручной вышивкой</p>
+            <div class="price">9 900 ₽</div>
+          </div>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Футболка">
+          <div class="product-info">
+            <h3>Футболка "Echo"</h3>
+            <p>Оверсайз с принтом по мотивам сюрреализма</p>
+            <div class="price">3 500 ₽</div>
+          </div>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1601333144130-8f09c76c0e95?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Куртка">
+          <div class="product-info">
+            <h3>Куртка "Rebel"</h3>
+            <p>Утеплённая куртка с кастомными нашивками</p>
+            <div class="price">18 000 ₽</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="customize" class="customize">
+    <div class="container">
+      <h2 class="section-title">Создай свою вещь</h2>
+      <form class="customize-form" id="customForm">
+        <div class="form-group">
+          <label for="item">Тип изделия</label>
+          <select id="item" required>
+            <option value="">Выберите</option>
+            <option>Худи</option>
+            <option>Футболка</option>
+            <option>Куртка</option>
+            <option>Джинсы</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="color">Основной цвет</label>
+          <input type="text" id="color" placeholder="Например: тёмно-синий, бордовый" required>
+        </div>
+        <div class="form-group">
+          <label for="details">Детали (вышивка, принт, нашивки и т.д.)</label>
+          <textarea id="details" placeholder="Опишите, что хотите добавить..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <button type="submit" class="btn">Отправить запрос</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Связаться с нами</h2>
+      <p>Есть идея? Готовы воплотить её вместе. Напишите нам — мы ответим в течение 24 часов.</p>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+        <a href="#">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 The Alter Ego. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('customForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Спасибо! Ваш запрос на кастомизацию отправлен. Мы свяжемся с вами в ближайшее время.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+
